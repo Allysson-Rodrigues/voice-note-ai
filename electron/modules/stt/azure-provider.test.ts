@@ -46,7 +46,7 @@ function createSdkStub(recognizers: RecognizerStub[]) {
     AudioConfig: {
       fromStreamInput: vi.fn(() => ({})),
     },
-    SpeechRecognizer: vi.fn(() => {
+    SpeechRecognizer: vi.fn(function () {
       const recognizer = recognizers.shift();
       if (!recognizer) {
         throw new Error("Recognizer stub missing.");
